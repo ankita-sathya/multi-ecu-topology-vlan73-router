@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>multi-ecu-topology-vlan73-router</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: monospace;
+            margin: 0;
+            padding: 20px;
+        }
+        textarea, pre {
+            background-color: #282828;
+            color: #d4d4d4;
+            border: none;
+            resize: none;
+        }
+        button {
+            background-color: #555;
+            color: #d4d4d4;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #777;
+        }
+    </style>
+</head>
+<body>
+    <h1>multi-ecu-topology-vlan73-router</h1>
+    <p>Simulates multi-ECU VLAN 73 routing tables, MAC/IP endpoints, and service-notifier subscriptions for head-unit benches.</p>
+    <textarea id="input" rows="10" cols="50">
+{
+    "routing_table": {
+        "192.168.73.1": "ECU1",
+        "192.168.73.2": "ECU2",
+        "192.168.73.3": "ECU3"
+    },
+    "mac_ip_endpoints": {
+        "00:1A:2B:3C:4D:5E": "192.168.73.1",
+        "00:1A:2B:3C:4D:5F": "192.168.73.2",
+        "00:1A:2B:3C:4D:60": "192.168.73.3"
+    },
+    "service_notifier_subscriptions": {
+        "ECU1": ["service1", "service2"],
+        "ECU2": ["service2", "service3"],
+        "ECU3": ["service1", "service3"]
+    }
+}
+    </textarea>
+    <button id="run">Run</button>
+    <pre id="output"></pre>
+    <script>
+        document.getElementById('run').addEventListener('click', function() {
+            const input = document.getElementById('input').value;
+            const output = document.getElementById('output');
+            try {
+                const data = JSON.parse(input);
+                const routing_table = data.routing_table;
+                const mac_ip_endpoints = data.mac_ip_endpoints;
+                const service_notifier_subscriptions = data.service_notifier_subscriptions;
+
+                const result = {
+                    routing_table,
+                    mac_ip_endpoints,
+                    service_notifier_subscriptions
+                };
+
+                output.textContent = JSON.stringify(result, null, 2);
+            } catch (error) {
+                output.textContent = 'Error: Invalid JSON input';
+            }
+        });
+
+        document.getElementById('run').click();
+    </script>
+</body>
+</html>
